@@ -52,11 +52,14 @@ class BookingForm(forms.ModelForm):
 
     def save(self, commit=True):
         booking = super().save(commit=commit)
-        if booking.user:
+        if commit and booking.user_id:
             user = booking.user
-            user.first_name = self.cleaned_data.get("first_name", user.first_name)
-            user.last_name = self.cleaned_data.get("last_name", user.last_name)
-            user.phone_number = self.cleaned_data.get("phone_number", user.phone_number)
+            if self.cleaned_data.get("first_name"):
+                user.first_name = self.cleaned_data["first_name"]
+            if self.cleaned_data.get("last_name"):
+                user.last_name = self.cleaned_data["last_name"]
+            if self.cleaned_data.get("phone_number"):
+                user.phone_number = self.cleaned_data["phone_number"]
             user.save()
         return booking
 
