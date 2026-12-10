@@ -1,0 +1,94 @@
+Index: students/k3339/Zabotkina_Marina/Lr1/task5/server.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>import socket\r\nimport sys\r\nfrom urllib.parse import unquote\r\n\r\n\r\nclass MyHTTPServer:\r\n\r\n    def __init__(self, host, port, name):\r\n        self.host = host\r\n        self.port = port\r\n        self.name = name\r\n        self.grades = []\r\n\r\n    def serve_forever(self):\r\n        server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\r\n        server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\r\n        server_socket.bind((self.host, self.port))\r\n        server_socket.listen()\r\n        print(f\"[{self.name}] Сервер запущен на http://{self.host}:{self.port}\")\r\n\r\n        while True:\r\n            conn, _ = server_socket.accept()\r\n            self.serve_client(conn)\r\n\r\n    def serve_client(self, conn):\r\n        rfile = conn.makefile(\"r\", encoding=\"utf-8\")\r\n\r\n        method, url = self.parse_request(rfile)\r\n        if not method:\r\n            conn.close()\r\n            return\r\n\r\n        headers = self.parse_headers(rfile)\r\n\r\n        body = \"\"\r\n        if method == \"POST\":\r\n            content_length = int(headers.get(\"Content-Length\", 0))\r\n            if content_length > 0:\r\n                body = rfile.read(content_length)\r\n\r\n        status_code, reason, response_body = self.handle_request(\r\n            method, url, body\r\n        )\r\n        self.send_response(conn, status_code, reason, response_body)\r\n        conn.close()\r\n\r\n    def parse_request(self, rfile):\r\n        line = rfile.readline()\r\n        if not line:\r\n            return None, None\r\n\r\n        words = line.split()\r\n        return words[0], words[1]\r\n\r\n    def parse_headers(self, rfile):\r\n        headers = {}\r\n        while True:\r\n            line = rfile.readline()\r\n            if line in (\"\\r\\n\", \"\\n\", \"\"):\r\n                break\r\n            key, value = line.split(\":\", 1)\r\n            headers[key.strip()] = value.strip()\r\n        return headers\r\n\r\n    def handle_request(self, method, url, body):\r\n        if method == \"POST\":\r\n            subject, grade = \"\", \"\"\r\n            pairs = body.split(\"&\")\r\n            for pair in pairs:\r\n                if \"=\" in pair:\r\n                    k, v = pair.split(\"=\", 1)\r\n                    if k == \"subject\":\r\n                        # Раскодируем русские буквы\r\n                        subject = unquote(v.replace(\"+\", \" \"))\r\n                    elif k == \"grade\":\r\n                        grade = v\r\n\r\n            if subject and grade:\r\n                self.grades.append({\"subject\": subject, \"grade\": grade})\r\n                print(f\"[POST] {subject} -> {grade}\")\r\n\r\n        rows = \"\"\r\n        for item in self.grades:\r\n            rows += f\"<tr><td>{item['subject']}</td><td>{item['grade']}</td></tr>\"\r\n\r\n        if not rows:\r\n            rows = \"<tr><td colspan='2'>Записей пока нет</td></tr>\"\r\n\r\n        with open(\"grade.html\", \"r\", encoding=\"utf-8\") as f:\r\n            template = f.read()\r\n\r\n        html_body = template.replace(\"{{ grades_table }}\", rows)\r\n        return 200, \"OK\", html_body\r\n\r\n    def send_response(self, conn, status_code, reason, body):\r\n        status_line = f\"HTTP/1.1 {status_code} {reason}\\r\\n\"\r\n        headers = (\r\n            f\"Content-Type: text/html; charset=UTF-8\\r\\n\"\r\n            f\"Content-Length: {len(body.encode('utf-8'))}\\r\\n\"\r\n            f\"Connection: close\\r\\n\"\r\n        )\r\n        conn.sendall(status_line.encode(\"utf-8\"))\r\n        conn.sendall(headers.encode(\"utf-8\"))\r\n        conn.sendall(b\"\\r\\n\")\r\n        conn.sendall(body.encode(\"utf-8\"))\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    host = sys.argv[1] if len(sys.argv) > 1 else \"localhost\"\r\n    port = int(sys.argv[2]) if len(sys.argv) > 2 else 8085\r\n    name = sys.argv[3] if len(sys.argv) > 3 else \"MyHTTPServer\"\r\n\r\n    serv = MyHTTPServer(host, port, name)\r\n    try:\r\n        serv.serve_forever()\r\n    except KeyboardInterrupt:\r\n        pass
+===================================================================
+diff --git a/students/k3339/Zabotkina_Marina/Lr1/task5/server.py b/students/k3339/Zabotkina_Marina/Lr1/task5/server.py
+--- a/students/k3339/Zabotkina_Marina/Lr1/task5/server.py	(revision a42fefa4eec001492589e4aecf98b77fac947d5b)
++++ b/students/k3339/Zabotkina_Marina/Lr1/task5/server.py	(date 1796574438049)
+@@ -9,7 +9,7 @@
+         self.host = host
+         self.port = port
+         self.name = name
+-        self.grades = []
++        self.grades = {}
+ 
+     def serve_forever(self):
+         server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+@@ -70,18 +70,19 @@
+                 if "=" in pair:
+                     k, v = pair.split("=", 1)
+                     if k == "subject":
+-                        # Раскодируем русские буквы
+-                        subject = unquote(v.replace("+", " "))
++                        subject = unquote(v.replace("+", " ")).strip()
+                     elif k == "grade":
+-                        grade = v
++                        grade = v.strip()
+ 
+             if subject and grade:
+-                self.grades.append({"subject": subject, "grade": grade})
++                if subject not in self.grades:
++                    self.grades[subject] = []
++                self.grades[subject].append(grade)
+                 print(f"[POST] {subject} -> {grade}")
+ 
+         rows = ""
+-        for item in self.grades:
+-            rows += f"<tr><td>{item['subject']}</td><td>{item['grade']}</td></tr>"
++        for subject, grades_list in self.grades.items():
++            rows += f"<tr><td>{subject}</td><td>{', '.join(grades_list)}</td></tr>"
+ 
+         if not rows:
+             rows = "<tr><td colspan='2'>Записей пока нет</td></tr>"
+Index: students/k3339/Zabotkina_Marina/Lr1/task4/client.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>import socket\r\nimport threading\r\n\r\nnickname = input(\"Введите ваш ник: \")\r\n\r\nclient_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\r\nclient_socket.connect(('localhost', 8080))\r\n\r\ndef receive_messages():\r\n    while True:\r\n        try:\r\n            msg = client_socket.recv(1024).decode()\r\n            print(msg)\r\n        except:\r\n            print(\"Соединение разорвано.\")\r\n            client_socket.close()\r\n            break\r\n\r\nrecv_thread = threading.Thread(target=receive_messages)\r\nrecv_thread.daemon = True\r\nrecv_thread.start()\r\n\r\nprint(\"Добро пожаловать! Введите сообщение и нажмите Enter:\")\r\nwhile True:\r\n    text = input()\r\n    message = f\"[{nickname}]: {text}\"\r\n    client_socket.sendall(message.encode())
+===================================================================
+diff --git a/students/k3339/Zabotkina_Marina/Lr1/task4/client.py b/students/k3339/Zabotkina_Marina/Lr1/task4/client.py
+--- a/students/k3339/Zabotkina_Marina/Lr1/task4/client.py	(revision a42fefa4eec001492589e4aecf98b77fac947d5b)
++++ b/students/k3339/Zabotkina_Marina/Lr1/task4/client.py	(date 1796382166134)
+@@ -4,7 +4,7 @@
+ nickname = input("Введите ваш ник: ")
+ 
+ client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+-client_socket.connect(('localhost', 8080))
++client_socket.connect(('localhost', 8081))
+ 
+ def receive_messages():
+     while True:
+Index: students/k3339/Zabotkina_Marina/Lr1/task4/server.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>import socket\r\nimport threading\r\n\r\nserver_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\r\nserver_socket.bind(('localhost', 8080))\r\nserver_socket.listen()\r\nprint(\"Cервер запущен на порту 8080...\")\r\n\r\nclients = []\r\n\r\ndef broadcast(message, sender_connection):\r\n    for client in clients:\r\n        if client != sender_connection:\r\n            try:\r\n                client.sendall(message)\r\n            except:\r\n                clients.remove(client)\r\n\r\ndef handle_client(client_connection, client_address):\r\n    print(f\"Новый участник подключился: {client_address}\")\r\n    while True:\r\n        try:\r\n            message = client_connection.recv(1024)\r\n            if not message:\r\n                break\r\n            broadcast(message, client_connection)\r\n        except:\r\n            break\r\n\r\n    clients.remove(client_connection)\r\n    client_connection.close()\r\n    print(f\"Участник {client_address} отключился.\")\r\n\r\nwhile True:\r\n    client_connection, client_address = server_socket.accept()\r\n    clients.append(client_connection)\r\n    thread = threading.Thread(target=handle_client, args=(client_connection, client_address))\r\n    thread.start()
+===================================================================
+diff --git a/students/k3339/Zabotkina_Marina/Lr1/task4/server.py b/students/k3339/Zabotkina_Marina/Lr1/task4/server.py
+--- a/students/k3339/Zabotkina_Marina/Lr1/task4/server.py	(revision a42fefa4eec001492589e4aecf98b77fac947d5b)
++++ b/students/k3339/Zabotkina_Marina/Lr1/task4/server.py	(date 1796382166118)
+@@ -2,7 +2,7 @@
+ import threading
+ 
+ server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+-server_socket.bind(('localhost', 8080))
++server_socket.bind(('localhost', 8081))
+ server_socket.listen()
+ print("Cервер запущен на порту 8080...")
+ 
+Index: students/k3339/Zabotkina_Marina/Lr1/task5/grade.html
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><!DOCTYPE html>\r\n<html lang=\"ru\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <title>Журнал оценок</title>\r\n</head>\r\n<body>\r\n    <h1>Электронный журнал оценок \uD83C\uDF93</h1>\r\n\r\n    <h3>Добавить дисциплину и оценку:</h3>\r\n    <form method=\"POST\" action=\"/\">\r\n        <label>Дисциплина:</label><br>\r\n        <input type=\"text\" name=\"subject\" required><br><br>\r\n\r\n        <label>Оценка (1-5):</label><br>\r\n        <input type=\"number\" name=\"grade\" min=\"1\" max=\"5\" required><br><br>\r\n\r\n        <input type=\"submit\" value=\"Сохранить запись\">\r\n    </form>\r\n\r\n    <h3>Список всех оценок:</h3>\r\n    <table border=\"1\" cellpadding=\"6\" cellspacing=\"0\">\r\n        <tr>\r\n            <th>Дисциплина</th>\r\n            <th>Оценка</th>\r\n        </tr>\r\n        {{ grades_table }}\r\n    </table>\r\n</body>\r\n</html>
+===================================================================
+diff --git a/students/k3339/Zabotkina_Marina/Lr1/task5/grade.html b/students/k3339/Zabotkina_Marina/Lr1/task5/grade.html
+--- a/students/k3339/Zabotkina_Marina/Lr1/task5/grade.html	(revision a42fefa4eec001492589e4aecf98b77fac947d5b)
++++ b/students/k3339/Zabotkina_Marina/Lr1/task5/grade.html	(date 1796574485236)
+@@ -22,7 +22,7 @@
+     <table border="1" cellpadding="6" cellspacing="0">
+         <tr>
+             <th>Дисциплина</th>
+-            <th>Оценка</th>
++            <th>Оценки</th>
+         </tr>
+         {{ grades_table }}
+     </table>

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="723d92de-6128-4207-8c85-31705f5c5d46" name="Changes" comment="Выполнена лабораторная работа 2: Заботкина Марина К3339" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+        <option value="HTML File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="4f50a83072e3778ca53e47d9e010b7ec7263a9ff" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Marinasunshine&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Marinasunshine/ITMO_ICT_WebDevelopment_2026-2027.git&quot;,
+    &quot;accountId&quot;: &quot;e0606939-eb6d-42bd-a5c3-9e4fe47357cc&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="4.312213415E-315" />
+      <entry key="S2" value="4.005572724671402E-79" />
+      <entry key="S5" value="6.587008106169673E-32" />
+      <entry key="S10" value="3.625380823944983E-16" />
+      <entry key="S30" value="1.1317546619069746E-5" />
+      <entry key="S60" value="0.004835531461323101" />
+      <entry key="M2" value="0.12150451240441874" />
+      <entry key="M5" value="1.9685665623479656" />
+      <entry key="M10" value="8.151249007169904" />
+      <entry key="M15" value="14.136722442653236" />
+      <entry key="M30" value="26.017224764846524" />
+      <entry key="H1" value="37.842110794569734" />
+      <entry key="H2" value="48.617897462365995" />
+      <entry key="H4" value="57.32709527778374" />
+      <entry key="D1" value="68.20542636029816" />
+      <entry key="W1" value="70.58488856044333" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0000000001845972" />
+      <entry key="S60" value="1.00001358665653" />
+      <entry key="M2" value="1.0036860082108048" />
+      <entry key="M5" value="1.106321848677226" />
+      <entry key="M10" value="1.326070312474512" />
+      <entry key="M15" value="1.4737408552742806" />
+      <entry key="M30" value="1.688288351836845" />
+      <entry key="H1" value="1.8296314554287618" />
+      <entry key="H2" value="1.9108410703458434" />
+      <entry key="H4" value="1.9543799402469877" />
+      <entry key="D1" value="1.9922479654451142" />
+      <entry key="W1" value="1.9988888695107199" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.08900313722481698" />
+      <entry key="MS500" value="0.6164261627319033" />
+      <entry key="S2" value="0.8860745559339646" />
+      <entry key="S5" value="0.952770070866804" />
+      <entry key="S10" value="0.9760994164872782" />
+      <entry key="S30" value="0.9919801233343974" />
+      <entry key="S60" value="1.0008236715095755" />
+      <entry key="M2" value="1.123094454567886" />
+      <entry key="M5" value="3.0731930891241452" />
+      <entry key="M10" value="9.475436060365377" />
+      <entry key="M15" value="15.608680035973434" />
+      <entry key="M30" value="27.70417877410125" />
+      <entry key="H1" value="39.670888458538016" />
+      <entry key="H2" value="50.52823726507796" />
+      <entry key="H4" value="59.28119727195162" />
+      <entry key="D1" value="70.19762270881618" />
+      <entry key="W1" value="72.58376989687723" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3LTCr2GoG3EgoDraIHvxeQglNga" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.client.executor&quot;: &quot;Run&quot;,
+    &quot;Python.server.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/HONOR/PycharmProjects/ITMO_ICT_WebDevelopment_2026-2027/students/k3339/Zabotkina_Marina/docs/images/LR2&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\HONOR\PycharmProjects\ITMO_ICT_WebDevelopment_2026-2027\students\k3339\Zabotkina_Marina\docs\images\LR2" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="client" type="PythonConfigurationType" factoryName="Python" singleton="false" temporary="true" nameIsGenerated="true">
+      <module name="ITMO_ICT_WebDevelopment_2026-2027" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/students/k3339/Zabotkina_Marina/Lr1/task4" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/students/k3339/Zabotkina_Marina/Lr1/task4/client.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.client" />
+        <item itemvalue="Python.client" />
+        <item itemvalue="Python.client" />
+        <item itemvalue="Python.client" />
+        <item itemvalue="Python.client" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-ebb3072d7bdf-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.11879.98" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="723d92de-6128-4207-8c85-31705f5c5d46" name="Changes" comment="" />
+      <created>1793468865766</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1793468865766</updated>
+      <workItem from="1793468866780" duration="1756000" />
+      <workItem from="1793470648537" duration="9000" />
+      <workItem from="1793476191274" duration="983000" />
+      <workItem from="1793477188113" duration="13261000" />
+      <workItem from="1793495911862" duration="78000" />
+      <workItem from="1793578648094" duration="5000" />
+      <workItem from="1793657397562" duration="9280000" />
+      <workItem from="1793728999094" duration="9435000" />
+      <workItem from="1793808623075" duration="9662000" />
+      <workItem from="1793888246851" duration="9727000" />
+      <workItem from="1793979518210" duration="8907000" />
+      <workItem from="1794444616093" duration="14000" />
+    </task>
+    <task id="LOCAL-00001" summary="Выполнена лабораторная работа 2: Заботкина Марина К3339">
+      <option name="closed" value="true" />
+      <created>1793989580993</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1793989580994</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Выполнена лабораторная работа 2: Заботкина Марина К3339" />
+    <option name="LAST_COMMIT_MESSAGE" value="Выполнена лабораторная работа 2: Заботкина Марина К3339" />
+  </component>
+</project>

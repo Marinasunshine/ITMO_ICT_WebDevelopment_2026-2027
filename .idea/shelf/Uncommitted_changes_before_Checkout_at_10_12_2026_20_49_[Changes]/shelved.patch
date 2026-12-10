@@ -1,0 +1,13 @@
+Index: students/k3339/Zabotkina_Marina/mkdocs.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>site_name: Отчеты по веб-разработке | Заботкина Марина\r\nsite_author: Заботкина Марина (К3339)\r\n\r\ntheme:\r\n  name: material\r\n  language: ru\r\n  palette:\r\n    - scheme: default\r\n      primary: indigo\r\n      accent: indigo\r\n      toggle:\r\n        icon: material/brightness-7\r\n        name: Темная тема\r\n    - scheme: slate\r\n      primary: indigo\r\n      accent: indigo\r\n      toggle:\r\n        icon: material/brightness-4\r\n        name: Светлая тема\r\n  features:\r\n    - content.code.copy\r\n\r\nnav:\r\n  - Главная: reports.md\r\n  - Лабораторная работа №1: lr1.md\r\n
+===================================================================
+diff --git a/students/k3339/Zabotkina_Marina/mkdocs.yml b/students/k3339/Zabotkina_Marina/mkdocs.yml
+--- a/students/k3339/Zabotkina_Marina/mkdocs.yml	(revision a42fefa4eec001492589e4aecf98b77fac947d5b)
++++ b/students/k3339/Zabotkina_Marina/mkdocs.yml	(date 1796924890012)
+@@ -23,3 +23,4 @@
+ nav:
+   - Главная: reports.md
+   - Лабораторная работа №1: lr1.md
++  - Лабораторная работа №1: lr2.md
