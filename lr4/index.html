@@ -1,0 +1,1438 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Заботкина Марина (К3339)">
+      
+      
+        <link rel="canonical" href="https://marinasunshine.github.io/ITMO_ICT_WebDevelopment_2026-2027/lr4/">
+      
+      
+        <link rel="prev" href="../lr3/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Лабораторная работа №4 - Отчеты по веб-разработке | Заботкина Марина</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#no4-vuejs" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href=".." title="Отчеты по веб-разработке | Заботкина Марина" class="md-header__button md-logo" aria-label="Отчеты по веб-разработке | Заботкина Марина" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Отчеты по веб-разработке | Заботкина Марина
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Лабораторная работа №4
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Темная тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Темная тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Отчеты по веб-разработке | Заботкина Марина" class="md-nav__button md-logo" aria-label="Отчеты по веб-разработке | Заботкина Марина" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Отчеты по веб-разработке | Заботкина Марина
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lr1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lr2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lr3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №4
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Задание
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Архитектура, стек технологий и дизайн-система
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Архитектура, стек технологий и дизайн-система">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Технологический стек
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-cors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Настройка CORS на серверной части
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-kasumori-forest-residence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Дизайн-система KASUMORI • FOREST RESIDENCE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-hotel-frontendsrc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Структура проекта hotel-frontend/src/
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Описание клиентских интерфейсов
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Описание клиентских интерфейсов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-login-loginviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Вход в систему (/login — LoginView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-register-registerviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Регистрация (/register — RegisterView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-profile-profileviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Учётные данные и профиль (/profile — ProfileView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-homeviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Главная панель администратора (/ — HomeView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-stays-staysviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Проживания и заселение (/stays — StaysView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-rooms-roomsviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. Номерной фонд (/rooms — RoomsView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-clients-clientsviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. Клиенты (/clients — ClientsView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-employees-employeesviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8. Служащие гостиницы (/employees — EmployeesView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-schedules-schedulesviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9. Расписание уборки (/schedules — SchedulesView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#310-reports-reportsviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.10. Квартальный отчёт (/reports — ReportsView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#311-references-referencesviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.11. Справочники (/references — ReferencesView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-rest-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Маршруты приложения и связь с REST API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Ключевые фрагменты реализации
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Ключевые фрагменты реализации">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-vuetify-srcpluginsvuetifyjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Настройка темы Vuetify (src/plugins/vuetify.js)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-http-srcservicesapijs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. HTTP-клиент и подстановка токена (src/services/api.js)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-cors-hotel_api_projectsettingspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Настройки CORS на сервере (hotel_api_project/settings.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Задание
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Архитектура, стек технологий и дизайн-система
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Архитектура, стек технологий и дизайн-система">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Технологический стек
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-cors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Настройка CORS на серверной части
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-kasumori-forest-residence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Дизайн-система KASUMORI • FOREST RESIDENCE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-hotel-frontendsrc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Структура проекта hotel-frontend/src/
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Описание клиентских интерфейсов
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Описание клиентских интерфейсов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-login-loginviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Вход в систему (/login — LoginView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-register-registerviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Регистрация (/register — RegisterView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-profile-profileviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Учётные данные и профиль (/profile — ProfileView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-homeviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Главная панель администратора (/ — HomeView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-stays-staysviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Проживания и заселение (/stays — StaysView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-rooms-roomsviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. Номерной фонд (/rooms — RoomsView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-clients-clientsviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. Клиенты (/clients — ClientsView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-employees-employeesviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8. Служащие гостиницы (/employees — EmployeesView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-schedules-schedulesviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9. Расписание уборки (/schedules — SchedulesView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#310-reports-reportsviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.10. Квартальный отчёт (/reports — ReportsView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#311-references-referencesviewvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.11. Справочники (/references — ReferencesView.vue)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-rest-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Маршруты приложения и связь с REST API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Ключевые фрагменты реализации
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Ключевые фрагменты реализации">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-vuetify-srcpluginsvuetifyjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Настройка темы Vuetify (src/plugins/vuetify.js)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-http-srcservicesapijs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. HTTP-клиент и подстановка токена (src/services/api.js)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-cors-hotel_api_projectsettingspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Настройки CORS на сервере (hotel_api_project/settings.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="no4-vuejs">Лабораторная работа №4: Реализация клиентской части средствами Vue.js</h1>
+<ul>
+<li><strong>Выполнила:</strong> Заботкина Марина</li>
+<li><strong>Группа:</strong> К3339</li>
+<li><strong>Вариант:</strong> 1 (Программная система для администратора гостиницы)</li>
+</ul>
+<hr />
+<h2 id="1">1. Задание</h2>
+<p><strong>Цель работы:</strong> реализовать клиентскую часть (frontend) веб-приложения для администратора гостиницы средствами Vue.js и связать её с серверным REST API, разработанным в лабораторной работе №3.</p>
+<p><strong>Основные задачи:</strong>
+1. Настроить политику CORS (Cross-Origin Resource Sharing)** на серверной части (Django REST Framework).
+2. Подключить UI-библиотеку Vuetify 3 и оформить единую дизайн-систему приложения.
+3. Реализовать интерфейсы авторизации, регистрации, выхода из системы и изменения учётных данных администратора (взаимодействие с Djoser*).
+4. Реализовать клиентские интерфейсы для всех сущностей, операций, информационных запросов и квартального отчёта Варианта 1.
+5. Описать работу разработанных интерфейсов в документации MkDocs.</p>
+<h2 id="2-">2. Архитектура, стек технологий и дизайн-система</h2>
+<h3 id="21">2.1. Технологический стек</h3>
+<ul>
+<li><strong>Vue 3</strong> (Composition API, <code>&lt;script setup&gt;</code>) — компонентный фреймворк клиентской части.</li>
+<li><strong>Vite</strong> — сборщик и сервер разработки (<code>http://localhost:5173</code>).</li>
+<li><strong>Vue Router 4</strong> — клиентская маршрутизация (SPA) и защита закрытых маршрутов (<code>navigation guards</code>).</li>
+<li><strong>Vuetify 3</strong> + <strong><code>@mdi/font</code></strong> — библиотека UI-компонентов и векторных иконок.</li>
+<li><strong>Axios</strong> — HTTP-клиент для взаимодействия с сервером Django (<code>http://127.0.0.1:8000</code>).</li>
+<li><strong>django-cors-headers</strong> — настройка CORS на серверной части из ЛР 3.</li>
+</ul>
+<h3 id="22-cors">2.2. Настройка CORS на серверной части</h3>
+<p>В файл <code>hotel_api_project/settings.py</code> добавлено приложение <code>corsheaders</code>, обработчик <code>CorsMiddleware</code> размещён в начале списка <code>MIDDLEWARE</code>, а в <code>CORS_ALLOWED_ORIGINS</code> разрешены адреса фронтенда <code>http://localhost:5173</code> и <code>http://127.0.0.1:5173</code>.</p>
+<p>Проверка из консоли браузера (<code>fetch('http://127.0.0.1:8000/api/schema/')</code>) возвращает статус <strong><code>200</code></strong> без блокировки политикой CORS.</p>
+<h3 id="23-kasumori-forest-residence">2.3. Дизайн-система KASUMORI • FOREST RESIDENCE</h3>
+<p>На базе кастомной темы Vuetify (<code>src/plugins/vuetify.js</code>) и глобального файла стилей (<code>src/assets/kasumori.css</code>) реализована единая визуальная тема со шрифтом <strong>Inter</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Назначение</th>
+<th>Цвет / стиль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Основной акцент и кнопки</td>
+<td><code>#3A4D39</code> (hover <code>#2E3F2D</code>, active <code>#1F2C1F</code>)</td>
+</tr>
+<tr>
+<td>Заголовки и основной текст</td>
+<td><code>#181A1B</code>, дополнительный <code>#4B4843</code></td>
+</tr>
+<tr>
+<td>Подписи полей (верхний регистр, <code>+1px</code>)</td>
+<td><code>#75716B</code>, плейсхолдеры <code>#99948D</code></td>
+</tr>
+<tr>
+<td>Фон полей ввода</td>
+<td><code>#F4EFE6</code>, при фокусе <code>#FFFFFF</code> с рамкой <code>#3A4D39</code></td>
+</tr>
+<tr>
+<td>Карточки и разделители</td>
+<td><code>#FFFFFF</code>, рамка <code>#E5E0D8</code>, разделитель <code>#EAE5DC</code></td>
+</tr>
+<tr>
+<td>Статус «Свободен» / «Работает» / успех</td>
+<td><code>#059669</code></td>
+</tr>
+<tr>
+<td>Статус «Занят» / «Уволен» / ошибка</td>
+<td><code>#C25E3E</code>, фон <code>#FAF5F0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-hotel-frontendsrc">2.4. Структура проекта <code>hotel-frontend/src/</code></h3>
+<pre><code class="language-text">hotel-frontend/src/
+├── assets/
+│   └── kasumori.css
+├── plugins/
+│   └── vuetify.js
+├── router/
+│   └── index.js
+├── services/
+│   ├── api.js
+│   └── auth.js
+├── views/
+│   ├── ClientsView.vue
+│   ├── EmployeesView.vue
+│   ├── HomeView.vue
+│   ├── LoginView.vue
+│   ├── ProfileView.vue
+│   ├── ReferencesView.vue
+│   ├── RegisterView.vue
+│   ├── ReportsView.vue
+│   ├── RoomsView.vue
+│   ├── SchedulesView.vue
+│   └── StaysView.vue
+├── App.vue
+└── main.js
+</code></pre>
+<h2 id="3">3. Описание клиентских интерфейсов</h2>
+<p>После входа в систему отображается боковое навигационное меню (<code>v-navigation-drawer</code>) и верхняя панель (<code>v-app-bar</code>) с именем текущего администратора, ссылкой на профиль и кнопкой выхода. Доступ к внутренним разделам закрыт для неавторизованных пользователей — выполняется автоматический переход на <code>/login</code>.</p>
+<h3 id="31-login-loginviewvue">3.1. Вход в систему (<code>/login</code> — <code>LoginView.vue</code>)</h3>
+<ul>
+<li><strong>Назначение:</strong> аутентификация администратора гостиницы.</li>
+<li><strong>Функциональность:</strong> ввод логина (<code>username</code>) и пароля, отправка запроса <code>POST /auth/token/login/</code>, сохранение полученного <code>auth_token</code> в <code>localStorage</code>, загрузка профиля пользователя и переход на главную панель. При неверных данных выводится сообщение об ошибке.</li>
+</ul>
+<p><img alt="Вход в систему" src="../images/LR4/login.png" /></p>
+<h3 id="32-register-registerviewvue">3.2. Регистрация (<code>/register</code> — <code>RegisterView.vue</code>)</h3>
+<ul>
+<li><strong>Назначение:</strong> создание новой учётной записи администратора.</li>
+<li><strong>Функциональность:</strong> форма с полями <code>username</code>, <code>email</code>, <code>password</code> и подтверждением пароля. Перед отправкой выполняется клиентская проверка совпадения паролей. После успешного вызова <code>POST /auth/users/</code> пользователь перенаправляется на страницу входа.</li>
+</ul>
+<p><img alt="Регистрация" src="../images/LR4/register.png" /></p>
+<h3 id="33-profile-profileviewvue">3.3. Учётные данные и профиль (<code>/profile</code> — <code>ProfileView.vue</code>)</h3>
+<ul>
+<li><strong>Назначение:</strong> управление текущим аккаунтом администратора.</li>
+<li><strong>Функциональность:</strong> состоит из трёх независимых блоков:</li>
+<li>Просмотр текущего логина и обновление адреса электронной почты (<code>GET / PATCH /auth/users/me/</code>).</li>
+<li>Изменение логина с подтверждением текущим паролем (<code>POST /auth/users/set_username/</code>).</li>
+<li>Смена пароля (<code>POST /auth/users/set_password/</code>).</li>
+<li>Выход из системы с отзывом токена выполняется через кнопку «Выйти» в шапке (<code>POST /auth/token/logout/</code>).</li>
+</ul>
+<p><img alt="Профиль администратора" src="../images/LR4/adm.png" /></p>
+<h3 id="34-homeviewvue">3.4. Главная панель администратора (<code>/</code> — <code>HomeView.vue</code>)</h3>
+<ul>
+<li><strong>Назначение:</strong> сводная информация о гостинице и быстрый доступ к основным разделам.</li>
+<li><strong>Функциональность:</strong> три верхние карточки показывают число свободных номеров (<code>GET /api/queries/free-rooms/</code>), доход за текущий квартал (<code>GET /api/reports/quarterly/</code>) и данные текущей сессии администратора. Ниже расположены карточки быстрого перехода к разделам «Номера», «Клиенты», «Персонал» и «Расписание».</li>
+</ul>
+<p><img alt="Главная панель" src="../images/LR4/home.png" /></p>
+<h3 id="35-stays-staysviewvue">3.5. Проживания и заселение (<code>/stays</code> — <code>StaysView.vue</code>)</h3>
+<ul>
+<li><strong>Назначение:</strong> журнал регистраций заездов и выездов постояльцев.</li>
+<li><strong>Функциональность:</strong></li>
+<li>Отображение списка проживаний с клиентом, городом прибытия, номером, датами заезда и выезда, количеством дней, итоговой стоимостью и статусом («Проживает» / «Выселен»).</li>
+<li>Модальное окно <strong>«Поселить клиента»</strong>: выбор клиента, выбор <strong>только свободного</strong> номера и даты заезда (<code>POST /api/stays/check-in/</code>).</li>
+<li>Модальное окно <strong>«Выселить»</strong>: указание даты выезда с пересчётом итоговой стоимости (<code>POST /api/stays/{id}/check-out/</code>).</li>
+<li>Удаление записи о проживании (<code>DELETE /api/stays/{id}/</code>).</li>
+</ul>
+<p><img alt="Проживания и заселение" src="../images/LR4/stays.png" /></p>
+<h3 id="36-rooms-roomsviewvue">3.6. Номерной фонд (<code>/rooms</code> — <code>RoomsView.vue</code>)</h3>
+<ul>
+<li><strong>Назначение:</strong> управление номерами гостиницы и просмотр истории проживания по комнате.</li>
+<li><strong>Функциональность:</strong></li>
+<li>Таблица номеров с номером комнаты, этажом, типом, вместимостью, ценой в сутки, внутренним телефоном и статусом занятости.</li>
+<li>Счётчик свободных номеров, переключатель <strong>«Показать только свободные номера»</strong> и поиск по номеру комнаты или телефону.</li>
+<li>Создание, редактирование и удаление номеров (<code>POST / PATCH / DELETE /api/rooms/</code>) с понятными русскими сообщениями об ошибках (например, при дублировании номера комнаты или телефона).</li>
+<li>Модальное окно <strong>«Жильцы»</strong>: запрос списка клиентов, проживавших в выбранном номере за указанный период (<code>GET /api/queries/room-clients/{room_id}/?start_date=...&amp;end_date=...</code>).</li>
+</ul>
+<p><img alt="Номерной фонд" src="../images/LR4/rooms.png" /></p>
+<h3 id="37-clients-clientsviewvue">3.7. Клиенты (<code>/clients</code> — <code>ClientsView.vue</code>)</h3>
+<ul>
+<li><strong>Назначение:</strong> ведение базы гостей и выполнение информационных запросов по клиентам.</li>
+<li><strong>Функциональность:</strong></li>
+<li>Таблица постояльцев (ФИО, документ, дата рождения, гражданство, город прибытия, телефон и email).</li>
+<li>Фильтр и подсчёт клиентов по городу прибытия (<code>GET /api/queries/clients-by-city/?city=...</code>) с отображением счётчика найденных записей.</li>
+<li>Создание, редактирование и удаление анкет клиентов (<code>POST / PATCH / DELETE /api/clients/</code>) с выпадающими списками справочников и локализованной обработкой ошибок.</li>
+<li>Модальное окно <strong>«Справки»</strong>:<ol>
+<li>Кто из служащих убирал номер выбранного клиента в заданный день недели (<code>GET /api/queries/client-cleaner/{client_id}/?day=1..7</code>).</li>
+<li>Список клиентов с указанием города и страны проживания, которые жили в гостинице в те же дни, что и выбранный клиент, за указанный период (<code>GET /api/queries/overlapping-clients/{client_id}/?start_date=...&amp;end_date=...</code>).</li>
+</ol>
+</li>
+</ul>
+<p><img alt="Клиенты гостиницы" src="../images/LR4/clients.png" /></p>
+<p><img alt="Справки по клиенту" src="../images/LR4/clients_info.png" /></p>
+<h3 id="38-employees-employeesviewvue">3.8. Служащие гостиницы (<code>/employees</code> — <code>EmployeesView.vue</code>)</h3>
+<ul>
+<li><strong>Назначение:</strong> учёт персонала, оформление приёма на работу и увольнения.</li>
+<li><strong>Функциональность:</strong></li>
+<li>Таблица служащих с ФИО, датой приёма, датой увольнения и статусом («Работает» / «Уволен»).</li>
+<li>Переключатель <strong>«Показывать только действующих сотрудников»</strong>.</li>
+<li>Приём нового служащего с фиксацией даты найма (<code>POST /api/employees/hire/</code>).</li>
+<li>Увольнение действующего сотрудника с указанием даты увольнения (<code>POST /api/employees/{id}/dismiss/</code>).</li>
+<li>Редактирование ФИО и удаление сотрудника (<code>PATCH / DELETE /api/employees/{id}/</code>).</li>
+</ul>
+<p><img alt="Служащие гостиницы" src="../images/LR4/employees.png" /></p>
+<h3 id="39-schedules-schedulesviewvue">3.9. Расписание уборки (<code>/schedules</code> — <code>SchedulesView.vue</code>)</h3>
+<ul>
+<li><strong>Назначение:</strong> просмотр и изменение графика уборки этажей по дням недели.</li>
+<li><strong>Функциональность:</strong></li>
+<li>Таблица смен, отсортированная по дню недели и номеру этажа, с фильтрами по дню недели и по этажу.</li>
+<li>Назначение новой смены, редактирование и удаление (<code>POST / PATCH / DELETE /api/schedules/</code>). В селекторе сотрудников отображаются только действующие служащие.</li>
+<li>Понятная валидация ограничений целостности внутри модального окна:<ul>
+<li>при занятом этаже в выбранный день выводится сообщение: <em>«На этот этаж в выбранный день недели уже назначен другой служащий.»</em>;</li>
+<li>при занятости сотрудника на другом этаже: <em>«Этот служащий в выбранный день недели уже занят на другом этаже.»</em>.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="Расписание уборки" src="../images/LR4/schedules.png" /></p>
+<h3 id="310-reports-reportsviewvue">3.10. Квартальный отчёт (<code>/reports</code> — <code>ReportsView.vue</code>)</h3>
+<ul>
+<li><strong>Назначение:</strong> автоматическое формирование отчёта о работе гостиницы за выбранный квартал.</li>
+<li><strong>Функциональность:</strong></li>
+<li>Выбор года и квартала (по умолчанию текущий год и текущий квартал), кнопка <strong>«Печать отчёта»</strong> (<code>window.print()</code>).</li>
+<li>Карточка с суммарным доходом по всей гостинице и периодом отчёта.</li>
+<li>Блок количества номеров на каждом этаже.</li>
+<li>Таблица детализации по каждому номеру: комната, этаж, тип, число клиентов за период и сумма дохода за номер (<code>GET /api/reports/quarterly/?year=...&amp;quarter=...</code>).</li>
+</ul>
+<p><img alt="Квартальный отчёт" src="../images/LR4/reports.png" /></p>
+<h3 id="311-references-referencesviewvue">3.11. Справочники (<code>/references</code> — <code>ReferencesView.vue</code>)</h3>
+<ul>
+<li><strong>Назначение:</strong> просмотр и пополнение справочных данных для форм приложения.</li>
+<li><strong>Функциональность:</strong> пять вкладок (<code>Этажи</code>, <code>Типы номеров</code>, <code>Страны</code>, <code>Города</code>, <code>Типы документов</code>) с таблицами и формами добавления новых записей (<code>GET / POST</code> к соответствующим эндпоинтам) и понятными русскими сообщениями об ошибках уникальности и формата.</li>
+</ul>
+<p><img alt="Справочники гостиницы" src="../images/LR4/references.png" /></p>
+<h2 id="4-rest-api">4. Маршруты приложения и связь с REST API</h2>
+<table>
+<thead>
+<tr>
+<th>Маршрут Vue</th>
+<th>Компонент</th>
+<th>Доступ</th>
+<th>Основные эндпоинты API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/login</code></td>
+<td><code>LoginView.vue</code></td>
+<td>Гость</td>
+<td><code>POST /auth/token/login/</code></td>
+</tr>
+<tr>
+<td><code>/register</code></td>
+<td><code>RegisterView.vue</code></td>
+<td>Гость</td>
+<td><code>POST /auth/users/</code></td>
+</tr>
+<tr>
+<td><code>/profile</code></td>
+<td><code>ProfileView.vue</code></td>
+<td>Авторизованный</td>
+<td><code>GET/PATCH /auth/users/me/</code>, <code>POST /auth/users/set_username/</code>, <code>POST /auth/users/set_password/</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td><code>HomeView.vue</code></td>
+<td>Авторизованный</td>
+<td><code>GET /api/queries/free-rooms/</code>, <code>GET /api/reports/quarterly/</code></td>
+</tr>
+<tr>
+<td><code>/stays</code></td>
+<td><code>StaysView.vue</code></td>
+<td>Авторизованный</td>
+<td><code>GET/DELETE /api/stays/</code>, <code>POST /api/stays/check-in/</code>, <code>POST /api/stays/{id}/check-out/</code></td>
+</tr>
+<tr>
+<td><code>/rooms</code></td>
+<td><code>RoomsView.vue</code></td>
+<td>Авторизованный</td>
+<td><code>GET/POST/PATCH/DELETE /api/rooms/</code>, <code>GET /api/queries/free-rooms/</code>, <code>GET /api/queries/room-clients/{room_id}/</code></td>
+</tr>
+<tr>
+<td><code>/clients</code></td>
+<td><code>ClientsView.vue</code></td>
+<td>Авторизованный</td>
+<td><code>GET/POST/PATCH/DELETE /api/clients/</code>, <code>GET /api/queries/clients-by-city/</code>, <code>GET /api/queries/client-cleaner/{client_id}/</code>, <code>GET /api/queries/overlapping-clients/{client_id}/</code></td>
+</tr>
+<tr>
+<td><code>/employees</code></td>
+<td><code>EmployeesView.vue</code></td>
+<td>Авторизованный</td>
+<td><code>GET/PATCH/DELETE /api/employees/</code>, <code>POST /api/employees/hire/</code>, <code>POST /api/employees/{id}/dismiss/</code></td>
+</tr>
+<tr>
+<td><code>/schedules</code></td>
+<td><code>SchedulesView.vue</code></td>
+<td>Авторизованный</td>
+<td><code>GET/POST/PATCH/DELETE /api/schedules/</code></td>
+</tr>
+<tr>
+<td><code>/reports</code></td>
+<td><code>ReportsView.vue</code></td>
+<td>Авторизованный</td>
+<td><code>GET /api/reports/quarterly/</code></td>
+</tr>
+<tr>
+<td><code>/references</code></td>
+<td><code>ReferencesView.vue</code></td>
+<td>Авторизованный</td>
+<td><code>GET/POST /api/floors/</code>, <code>/api/room-types/</code>, <code>/api/countries/</code>, <code>/api/cities/</code>, <code>/api/document-types/</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5">5. Ключевые фрагменты реализации</h2>
+<h3 id="51-vuetify-srcpluginsvuetifyjs">5.1. Настройка темы Vuetify (<code>src/plugins/vuetify.js</code>)</h3>
+<pre><code class="language-js">import 'vuetify/styles'
+import '@mdi/font/css/materialdesignicons.css'
+import { createVuetify } from 'vuetify'
+import * as components from 'vuetify/components'
+import * as directives from 'vuetify/directives'
+
+export default createVuetify({
+  components,
+  directives,
+  theme: {
+    defaultTheme: 'kasumori',
+    themes: {
+      kasumori: {
+        dark: false,
+        colors: {
+          background: '#FAF8F5',
+          surface: '#FFFFFF',
+          primary: '#3A4D39',
+          secondary: '#4B4843',
+          success: '#059669',
+          error: '#C25E3E',
+          warning: '#C25E3E',
+          info: '#75716B',
+          'on-surface': '#181A1B',
+          'on-background': '#181A1B',
+        },
+      },
+    },
+  },
+})
+</code></pre>
+<h3 id="52-http-srcservicesapijs">5.2. HTTP-клиент и подстановка токена (<code>src/services/api.js</code>)</h3>
+<pre><code class="language-js">import axios from 'axios'
+
+const api = axios.create({
+  baseURL: 'http://127.0.0.1:8000',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+})
+
+api.interceptors.request.use((config) =&gt; {
+  const token = localStorage.getItem('auth_token')
+  const isPublicAuth =
+    config.url === '/auth/token/login/' ||
+    (config.url === '/auth/users/' &amp;&amp; config.method === 'post')
+
+  if (token &amp;&amp; !isPublicAuth) {
+    config.headers.Authorization = `Token ${token}`
+  }
+  return config
+})
+
+export function formatApiError(error) {
+  const data = error?.response?.data
+  if (!data) return 'Ошибка соединения с сервером'
+  if (typeof data === 'string') return data
+  if (data.detail) return data.detail
+  if (data.error) return data.error
+
+  return Object.entries(data)
+    .map(([field, messages]) =&gt; {
+      const text = Array.isArray(messages) ? messages.join(', ') : String(messages)
+      return field === 'non_field_errors' ? text : `${field}: ${text}`
+    })
+    .join(' | ')
+}
+
+export default api
+</code></pre>
+<h3 id="53-cors-hotel_api_projectsettingspy">5.3. Настройки CORS на сервере (<code>hotel_api_project/settings.py</code>)</h3>
+<pre><code class="language-python">CORS_ALLOWED_ORIGINS = [
+    &quot;http://localhost:5173&quot;,
+    &quot;http://127.0.0.1:5173&quot;,
+]
+</code></pre>
+<h2 id="7">7. Вывод</h2>
+<p>В ходе лабораторной работы №4 была реализована клиентская часть программной системы администратора гостиницы (Вариант 1) на стеке Vue 3 + Vue Router + Axios + Vuetify 3:
+1. На сервере Django настроена политика CORS для взаимодействия с клиентским приложением.
+2. Подключена библиотека Vuetify 3 с кастомной дизайн-системой KASUMORI • FOREST RESIDENCE.
+3. Реализованы интерфейсы авторизации, регистрации, выхода и редактирования учётных данных через Djoser с токен-аутентификацией и защитой маршрутов.
+4. Разработаны все клиентские разделы для работы с номерным фондом, клиентами, проживаниями, служащими, расписанием уборки, справочниками и квартальным отчётом, включая все 5 информационных запросов и понятную обработку ошибок на стороне интерфейса.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
